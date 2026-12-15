@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ASHIRWAD TREDERS </title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #8B6914;
+      --black: #0A0A0A;
+      --dark: #111111;
+      --dark2: #1A1A1A;
+      --dark3: #222222;
+      --white: #F5F0E8;
+      --gray: #888880;
+      --border: rgba(201,168,76,0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* -- SCROLLBAR -- */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    /* -- NAV -- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 60px;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+      transition: background 0.3s;
+    }
+    nav.scrolled { background: rgba(10,10,10,0.97); border-bottom: 1px solid var(--border); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 600; letter-spacing: 6px;
+      color: var(--gold); text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--white); text-decoration: none; font-weight: 400;
+      opacity: 0.75; transition: opacity 0.3s, color 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    .nav-cta {
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); border: 1px solid var(--gold);
+      padding: 10px 24px; text-decoration: none; font-weight: 400;
+      transition: background 0.3s, color 0.3s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+    /* -- PAGE SYSTEM -- */
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ----------------------------------
+       PAGE 1 — HERO
+    ---------------------------------- */
+    #hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+        linear-gradient(135deg, #0A0A0A 0%, #111108 50%, #0A0A0A 100%);
+    }
+
+    .hero-lines {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .hero-content {
+      position: relative; text-align: center; padding: 0 40px;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px; letter-spacing: 6px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px; opacity: 0.9;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(56px, 8vw, 110px);
+      font-weight: 300; line-height: 1.0;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 300; font-style: italic;
+      color: var(--gray); margin-bottom: 48px; letter-spacing: 1px;
+    }
+
+    .hero-divider {
+      width: 80px; height: 1px; background: var(--gold);
+      margin: 0 auto 48px; opacity: 0.6;
+    }
+
+    .hero-desc {
+      font-size: 14px; color: var(--gray); max-width: 500px;
+      margin: 0 auto 56px; line-height: 1.9; letter-spacing: 0.3px;
+    }
+
+    .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--gold); color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      padding: 18px 48px; border: none; cursor: pointer; font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      padding: 18px 48px; border: 1px solid rgba(245,240,232,0.3); cursor: pointer; font-weight: 400;
+      transition: border-color 0.3s, color 0.3s, transform 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gray); animation: fadeUp 2s 0.8s ease both;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    /* ----------------------------------
+       SHARED SECTION STYLES
+    ---------------------------------- */
+    .section {
+      padding: 120px 60px;
+      max-width: 1300px; margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 64px); font-weight: 300;
+      line-height: 1.1; margin-bottom: 24px; color: var(--white);
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .section-line {
+      width: 60px; height: 1px; background: var(--gold);
+      margin-bottom: 40px; opacity: 0.7;
+    }
+
+    .section-body {
+      font-size: 15px; line-height: 1.9; color: var(--gray);
+      max-width: 640px;
+    }
+
+    .gold-text { color: var(--gold); }
+    .divider-full {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.25; margin: 0;
+    }
+
+    /* ----------------------------------
+       PAGE 2 — ABOUT
+    ---------------------------------- */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 100px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative; aspect-ratio: 3/4; max-height: 600px;
+    }
+    .about-visual-box {
+      width: 100%; height: 100%;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--dark2), var(--dark3));
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .about-visual-box::before {
+      content: '';
+      position: absolute; top: 20px; left: 20px; right: 20px; bottom: 20px;
+      border: 1px solid var(--border);
+    }
+    .about-visual-inner {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 120px; font-weight: 300;
+      color: rgba(201,168,76,0.08); letter-spacing: -5px;
+      line-height: 1;
+    }
+    .about-accent {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 120px; height: 120px;
+      border: 1px solid var(--gold); opacity: 0.3;
+    }
+
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+      margin-top: 60px;
+    }
+    .stat-item { border-left: 1px solid var(--border); padding-left: 24px; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px; font-weight: 300; color: var(--gold); line-height: 1;
+    }
+    .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-top: 8px; }
+
+    /* ----------------------------------
+       PAGE 3 — PRODUCTS
+    ---------------------------------- */
+    .products-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      margin-top: 80px;
+    }
+    .product-card {
+      background: var(--dark2); padding: 48px 36px;
+      border: 1px solid transparent;
+      transition: border-color 0.4s, transform 0.3s;
+      cursor: pointer; position: relative; overflow: hidden;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: var(--gold); transform: scaleX(0);
+      transition: transform 0.4s; transform-origin: left;
+    }
+    .product-card:hover { border-color: var(--border); transform: translateY(-4px); }
+    .product-card:hover::before { transform: scaleX(1); }
+
+    .product-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; color: var(--gold); letter-spacing: 3px;
+      margin-bottom: 32px; display: block;
+    }
+    .product-icon {
+      font-size: 36px; margin-bottom: 24px; display: block;
+      filter: grayscale(1) brightness(1.5);
+    }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; font-weight: 400; color: var(--white);
+      margin-bottom: 16px;
+    }
+    .product-desc { font-size: 13px; line-height: 1.8; color: var(--gray); }
+    .product-link {
+      display: inline-block; margin-top: 28px;
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); text-decoration: none;
+    }
+
+    /* ----------------------------------
+       PAGE 4 — INDUSTRIES
+    ---------------------------------- */
+    .industries-list { margin-top: 80px; }
+    .industry-item {
+      display: grid; grid-template-columns: 80px 1fr auto;
+      align-items: center; gap: 48px;
+      padding: 40px 0; border-bottom: 1px solid var(--border);
+      cursor: pointer; transition: padding-left 0.3s;
+    }
+    .industry-item:hover { padding-left: 12px; }
+    .industry-item:hover .industry-name { color: var(--gold); }
+
+    .industry-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; color: var(--gold); letter-spacing: 2px;
+    }
+    .industry-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 3vw, 36px); font-weight: 300; color: var(--white);
+      transition: color 0.3s;
+    }
+    .industry-desc { font-size: 13px; color: var(--gray); max-width: 300px; text-align: right; }
+    .industry-arrow { font-size: 20px; color: var(--gold); opacity: 0; transition: opacity 0.3s; }
+    .industry-item:hover .industry-arrow { opacity: 1; }
+
+    /* ----------------------------------
+       PAGE 5 — WHY CHOOSE US
+    ---------------------------------- */
+    .why-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px;
+      margin-top: 80px;
+    }
+    .why-card {
+      padding: 48px; border: 1px solid var(--border);
+      position: relative; transition: border-color 0.4s;
+    }
+    .why-card:hover { border-color: rgba(201,168,76,0.5); }
+    .why-card-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px; font-weight: 300; color: rgba(201,168,76,0.1);
+      position: absolute; top: 20px; right: 28px; line-height: 1;
+    }
+    .why-icon { font-size: 32px; margin-bottom: 24px; display: block; }
+    .why-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; font-weight: 400; color: var(--white); margin-bottom: 16px;
+    }
+    .why-text { font-size: 13px; line-height: 1.9; color: var(--gray); }
+
+    /* ----------------------------------
+       PAGE 6 — QUALITY & PROCESS
+    ---------------------------------- */
+    .process-steps { margin-top: 80px; position: relative; }
+    .process-steps::before {
+      content: '';
+      position: absolute; left: 32px; top: 0; bottom: 0; width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      opacity: 0.3;
+    }
+    .process-step {
+      display: grid; grid-template-columns: 80px 1fr; gap: 48px;
+      margin-bottom: 64px; align-items: start;
+    }
+    .step-marker {
+      width: 64px; height: 64px; border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      background: var(--black); z-index: 1; position: relative;
+    }
+    .step-marker-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 300; color: var(--gold);
+    }
+    .step-content { padding-top: 12px; }
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 400; color: var(--white); margin-bottom: 16px;
+    }
+    .step-text { font-size: 14px; line-height: 1.9; color: var(--gray); max-width: 600px; }
+
+    /* ----------------------------------
+       PAGE 7 — VALUES
+    ---------------------------------- */
+    .values-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      margin-top: 80px; background: var(--border);
+    }
+    .value-card {
+      background: var(--black); padding: 56px 40px;
+      text-align: center; transition: background 0.3s;
+    }
+    .value-card:hover { background: var(--dark2); }
+    .value-symbol {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px; color: var(--gold); display: block; margin-bottom: 24px;
+    }
+    .value-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 400; color: var(--white); margin-bottom: 16px;
+    }
+    .value-text { font-size: 13px; line-height: 1.8; color: var(--gray); }
+
+    /* ----------------------------------
+       PAGE 8 — CONTACT
+    ---------------------------------- */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 100px;
+      align-items: start;
+    }
+    .contact-info-item { margin-bottom: 48px; }
+    .contact-info-label {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .contact-info-value { font-size: 16px; color: var(--white); line-height: 1.7; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 24px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gray);
+    }
+    .form-input, .form-textarea {
+      background: var(--dark2); border: 1px solid var(--border);
+      color: var(--white); font-family: 'Montserrat', sans-serif;
+      font-size: 14px; font-weight: 300; padding: 16px 20px;
+      outline: none; transition: border-color 0.3s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-textarea { resize: vertical; min-height: 140px; }
+    ::placeholder { color: rgba(136,136,128,0.5); }
+
+
+
+    /* ----------------------------------
+       PAGE 10 — LEGAL
+    ---------------------------------- */
+    .legal-tabs {
+      display: flex; gap: 0; margin-bottom: 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .legal-tab {
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gray); padding: 16px 32px; cursor: pointer;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .legal-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .legal-content { display: none; }
+    .legal-content.active { display: block; }
+    .legal-content h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 400; color: var(--white); margin: 40px 0 16px;
+    }
+    .legal-content h3:first-child { margin-top: 0; }
+    .legal-content p {
+      font-size: 14px; line-height: 1.9; color: var(--gray); margin-bottom: 20px;
+      max-width: 760px;
+    }
+
+    /* ----------------------------------
+       FOOTER
+    ---------------------------------- */
+    footer {
+      background: var(--dark); border-top: 1px solid var(--border);
+      padding: 80px 60px 40px;
+    }
+    .footer-grid {
+      max-width: 1300px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+      margin-bottom: 60px;
+    }
+    .footer-brand { }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 600; letter-spacing: 6px;
+      color: var(--gold); display: block; margin-bottom: 20px;
+    }
+    .footer-tagline { font-size: 13px; color: var(--gray); line-height: 1.8; max-width: 280px; }
+    .footer-col h4 {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 14px; }
+    .footer-col ul li a {
+      font-size: 13px; color: var(--gray); text-decoration: none;
+      transition: color 0.3s; cursor: pointer;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 1300px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 40px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--gray);
+    }
+
+    /* ----------------------------------
+       ANIMATIONS
+    ---------------------------------- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollLine {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    .fade-in { animation: fadeUp 0.8s ease both; }
+
+    /* ----------------------------------
+       RESPONSIVE
+    ---------------------------------- */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      .section { padding: 80px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { display: none; }
+      .products-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 60px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .industry-item { grid-template-columns: 60px 1fr; }
+      .industry-desc { display: none; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 260px; text-align: center; }
+    }
+
+    /* Page background */
+    .page-bg {
+      min-height: 100vh;
+      background: var(--black);
+    }
+    .page-hero {
+      padding: 160px 60px 80px;
+      max-width: 1300px; margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+    @media (max-width: 900px) {
+      .page-hero { padding: 140px 24px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- -- NAV -- -->
+  <nav id="mainNav">
+    <a class="nav-logo" href="#" onclick="showPage('hero')">AT</a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('about')">About</a></li>
+      <li><a href="#" onclick="showPage('products')">Products</a></li>
+      <li><a href="#" onclick="showPage('industries')">Industries</a></li>
+      <li><a href="#" onclick="showPage('why')">Why Us</a></li>
+      <li><a href="#" onclick="showPage('quality')">Quality</a></li>
+      <li><a href="#" onclick="showPage('values')">Values</a></li>
+      
+    </ul>
+    <a class="nav-cta" href="#" onclick="showPage('contact')">Contact Us</a>
+  </nav>
+
+  <!-- ----------------------------------
+       PAGE 1 — HERO
+  ---------------------------------- -->
+  <div id="page-hero" class="page active">
+    <section id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-lines"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Since 2007 &nbsp;·&nbsp; Global Excellence</p>
+        <h1 class="hero-title">
+          Ashirwad<br><em>Traders</em>
+        </h1>
+        <p class="hero-subtitle">premium bulk textile for elite production lines</p>
+        <div class="hero-divider"></div>
+        <p class="hero-desc">
+          premium wholesale fabric solutions reliable sourcing.consistent quality.trusted trade relationships.
+        </p>
+        </h2>
+        <p class="hero-subtitle">premium bulk textile for elite production lines</p>
+        <div class="hero-divider"></div>
+        <p class="hero-desc">
+          ashirvad treders is a wholesale cloth and fabric treding firm serving retailers,manufracturures and textile bussinesses with premium quality fabrics at compititive prices.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="showPage('products')">Explore our Products</button>
+          <button class="btn-secondary" onclick="showPage('contact')">contact for bulk orders</button>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ----------------------------------
+       PAGE 2 — ABOUT
+  ---------------------------------- -->
+  <div id="page-about" class="page page-bg">
+    <div class="page-hero">
+      <p class="section-eyebrow">who we are</p>
+      <h1 class="section-title">serving<em>Legacy</em><br>Since 2007</h1>
+    </div>
+    <div class="section">
+      <div class="about-grid">
+        <div>
+          <div class="section-line"></div>
+          <p class="section-body" style="margin-bottom: 28px;">
+            ashirvad traders is a professionally managed wholesale cloth and fabric trading firm with strong roots in the gujrat textile industry.           
+          </p>
+          <p class="section-body" style="margin-bottom: 28px;">
+            we cater to bussiness that demand dependable supply,quality assurance and transparent dealings.
+          </p>
+          <p class="section-body">
+            founded with the vision of supplying quality fabrics at fair wholesale prices,ashirvad treders has grown through dedication and strong trade relationships over the years,our focus on reliability has helped us earn the trust of our clients
+          </p>
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-num">18</div>
+              <div class="stat-label">Years in operation</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">17+</div>
+              <div class="stat-label">Cityies served</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">our mission </div>
+              <div class="stat-label">to provide high-quality fabrics that supports our client's bussiness growth while maintaining ethical and transparent trade practices.</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">our vision</div>
+              <div class="stat-label">to be a trusted and preferred wholesale fabric supplier known for quality,reliability and long term partnership.</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-visual-box">
+            <div class="about-visual-inner">AT</div>
+          </div>
+          <div class="about-accent"></div>
+        </div>
+      </div>
+    </div>
+    <div class="divider-full"></div>
+    <div id="footer-placeholder-about"></div>
+  </div>
+
+  <!-- ----------------------------------
+       PAGE 3 — PRODUCTS
+  ---------------------------------- -->
+  <div id="page-products" class="page page-bg">
+    <div class="page-hero">
+      <p class="section-eyebrow">fabrics page</p>
+      <h1 class="section-title">fabric &amp; <em>range</em></h1>
+    </div>
+    <div class="section">
+      <p class="section-body">we offer a diverse selection of fabrics suitable for various textile and garment applications
+	  </p>
+      <div class="products-grid">
+        <div class="product-card">
+          <span class="product-num">01</span>
+          <span class="product-icon"></span>
+          <div class="product-name">cotton fabrics</div>
+          <p class="product-desc">Ideal for bulk wholesale to major brands seeking natural quality.</p>
+          <a class="product-link">Learn More </a>
+        </div>
+        <div class="product-card">
+          <span class="product-num">02</span>
+          <span class="product-icon"></span>
+          <div class="product-name">polyester fabrics</div>
+          <p class="product-desc">prefer for performance wear and cost-effective textile jobs.</p>
+          <a class="product-link">Learn More </a>
+        </div>
+        <div class="product-card">
+          <span class="product-num">03</span>
+          <span class="product-icon"></span>
+          <div class="product-name">rayon fabrics</div>
+          <p class="product-desc">luxurious rayon fabric,suited for premium dress materials in wholesale supply.</p>
+          <a class="product-link">Learn More </a>
+        </div>
+        <div class="product-card">
+          <span class="product-num">04</span>
+          <span class="product-icon"></span>
+          <div class="product-name">blended fabrics</div>
+          <p class="product-desc">blended fabrics combines cotton,polyester and rayon for optimixed strength and comfort.
+		  reliable choice for big company orders balancing performance and style</p>
+          <a class="product-link">Learn More </a>
+        </div>
+        <div class="product-card">
+          <span class="product-num">05</span>
+          <span class="product-icon"></span>
+          <div class="product-name">dress material fabrics</div>
+          <p class="product-desc">tailoredd for bulk buyers creating fashion collections efficiently</p>
+          <a class="product-link">Learn More </a>
+        </div>
+        <div class="product-card">
+          <span class="product-num">06</span>
+          <span class="product-icon"></span>
+          <div class="product-name">printed and plain fabrics</div>
+          <p class="product-desc">essential wholesale staples for elite-scale garment production</p>
+          <a class="product-link">Learn More </a>
+        </div>
+      </div>
+    </div>
+    <div class="divider-full"></div>
+  </div>
+
+  <!-- ----------------------------------
+       PAGE 4 — INDUSTRIES
+  ---------------------------------- -->
+  <div id="page-industries" class="page page-bg">
+    <div class="page-hero">
+      <p class="section-eyebrow">Sectors We Serve</p>
+      <h1 class="section-title">Industries We <em>Serve</em></h1>
+    </div>
+    <div class="section">
+      <p class="section-body">we supply fabrics to a wide range of textile-related bussiness</p>
+      <div class="industries-list">
+        <div class="industry-item">
+          <span class="industry-num">01</span>
+          <span class="industry-name">Retail fabric stores</span>
+          <span class="industry-desc">quality cotton,silks and blends at affordable prices for every project.</span>
+        </div>
+        <div class="industry-item">
+          <span class="industry-num">02</span>
+          <span class="industry-name">garment manufracturures</span>
+          <span class="industry-desc">durable,high-volume supplies in custom dyes and weaves meet your manufacturing needs.</span>
+        </div>
+        <div class="industry-item">
+          <span class="industry-num">03</span>
+          <span class="industry-name">boutiques & designers</span>
+          <span class="industry-desc">exclusive designer fabrics for boutiques collection and custom couture.</span>
+        </div>
+        <div class="industry-item">
+          <span class="industry-num">04</span>
+          <span class="industry-name">texile treders</span>
+          <span class="industry-desc">wholesale textile treading with diverse fabric varieties for resellers</span>
+        </div>
+        <div class="industry-item">
+          <span class="industry-num">05</span>
+          <span class="industry-name">exporters & bulk buyers</span>
+          <span class="industry-desc">premium export-grade fabrics for global bulk orders. </span>
+        </div>
+        <div class="industry-item">
+          <span class="industry-num">06</span>
+          <span class="industry-name">for More</span>
+          <span class="industry-desc">scalable volumes,quality certifications and logistics support for international trade.</span>
+        </div>
+      </div>
+    </div>
+    <div class="divider-full"></div>
+  </div>
+
+  <!-- ----------------------------------
+       PAGE 5 — WHY CHOOSE US
+  ---------------------------------- -->
+  <div id="page-why" class="page page-bg">
+    <div class="page-hero">
+      <p class="section-eyebrow">Our strengths</p>
+      <h1 class="section-title">Why Choose <em>Ashirwad</em></h1>
+    </div>
+    <div class="section">
+      <p class="section-body">we belive in building relationships,not just completing transactions</p>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-card-num">1</span>
+          <span class="why-icon"></span>
+          <div class="why-title">conssistent fabric quality </div>
+          <p class="why-text">Our fabrics deliver unwavering quality in every wave and dye,meeting the highest standards for furability and finish.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-card-num">2</span>
+          <span class="why-icon"></span>
+          <div class="why-title">competitive wholesale pricing</div>
+          <p class="why-text">Maximize your margins with cost-effective sourcing that keeps your bussiness thriving</p>
+        </div>
+        <div class="why-card">
+          <span class="why-card-num">3</span>
+          <span class="why-icon"></span>
+          <div class="why-title">strong supplier network </div>
+          <p class="why-text">we leverage a globall network of trusted suppliers to source the finest fabrics on demand.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-card-num">4</span>
+          <span class="why-icon"></span>
+          <div class="why-title">reliable order fullfillment </div>
+          <p class="why-text">from small batches to large runs,we streamline your supply chain with zero delays.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-card-num">5</span>
+          <span class="why-icon"></span>
+          <div class="why-title">ethical bussiness practices</div>
+          <p class="why-text">partner with a supplier committed to integrity and positivie impact for your brand.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-card-num">6</span>
+          <span class="why-icon"></span>
+          <div class="why-title">long-term client focus</div>
+          <p class="why-text">your success is our priority- join our network of loyal clients for ongoing value.</p>
+        </div>
+      </div>
+    </div>
+    <div class="divider-full"></div>
+  </div>
+
+  <!-- ----------------------------------
+       PAGE 6 — QUALITY & PROCESS
+  ---------------------------------- -->
+  <div id="page-quality" class="page page-bg">
+    <div class="page-hero">
+      <p class="section-eyebrow">How We Work</p>
+      <h1 class="section-title">Quality &amp; <em>reassurence</em></h1>
+    </div>
+    <div class="section">
+      <p class="section-body">each fabric supplied by Ashirwad Treders is carefully sourced and checked to ensure it meets quality standards for durability,finish and consistency.</p>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-marker"><span class="step-marker-num">01</span></div>
+          <div class="step-content">
+            <div class="step-title">understanding clients requirements</div>
+            <p class="step-text"></p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-marker"><span class="step-marker-num">02</span></div>
+          <div class="step-content">
+            <div class="step-title">sourcing suitable fabrics</div>
+            
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-marker"><span class="step-marker-num">03</span></div>
+          <div class="step-content">
+            <div class="step-title">quality varification</div>
+            <p class="step-text"></p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-marker"><span class="step-marker-num">04</span></div>
+          <div class="step-content">
+            <div class="step-title">bulk order processing</div>
+            <p class="step-text">
+			</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-marker"><span class="step-marker-num">05</span></div>
+          <div class="step-content">
+            <div class="step-title">timely dispatch</div>
+            <p class="step-text"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider-full"></div>
+  </div>
+
+  <!-- ----------------------------------
+       PAGE 7 — VALUES
+  ---------------------------------- -->
+  <div id="page-values" class="page page-bg">
+    <div class="page-hero">
+      <p class="section-eyebrow">What We Stand For</p>
+      <h1 class="section-title">Our <em>Values</em></h1>
+    </div>
+    <div class="section">
+      <p class="section-body">how we operate and grow</p>
+      <div class="values-grid">
+        <div class="value-card">
+          <span class="value-symbol">integrity</span>
+          <div class="value-name">integrity in bussiness</div>
+          <p class="value-text"></p>
+        </div>
+        <div class="value-card">
+          <span class="value-symbol">transparency</span>
+          <div class="value-name">transparency in pricing</div>
+          <p class="value-text"></p>
+        </div>
+        <div class="value-card">
+          <span class="value-symbol">commitment</span>
+          <div class="value-name">commitment to quality </div>
+          <p class="value-text"></p>
+        </div>
+        <div class="value-card">
+          <span class="value-symbol">respect</span>
+          <div class="value-name">respect for partnership</div>
+          <p class="value-text"></p>
+        </div>
+        <div class="value-card">
+          <span class="value-symbol">customers</span>
+          <div class="value-name">customer-first approach</div>
+          <p class="value-text"></p>
+        </div>
+        <div class="value-card">
+          <span class="value-symbol">legacy</span>
+          <div class="value-name"></div>
+          <p class="value-text"></p>
+        </div>
+      </div>
+    </div>
+    <div class="divider-full"></div>
+  </div>
+
+  <!-- ----------------------------------
+       PAGE 8 — CONTACT
+  ---------------------------------- -->
+  <div id="page-contact" class="page page-bg">
+    <div class="page-hero">
+      <p class="section-eyebrow">Reach Out</p>
+      <h1 class="section-title">Contact <em>Us</em></h1>
+    </div>
+    <div class="section">
+      <div class="contact-grid">
+        <div>
+          <div class="section-line"></div>
+          <p class="section-body" style="margin-bottom: 60px;">We welcome enquiries from organisations seeking a partner defined by discretion, depth, and a genuine commitment to results.</p>
+          <div class="contact-info-item">
+            <div class="contact-info-label">location</div>
+            <div class="contact-info-value">vallabh park socity <br>ahmedabad,gujrat<br>india</div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-value">jj4295340@gmail.com</div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-label">Telephone</div>
+            <div class="contact-info-value">+91 9979094990</div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-label">Business Hours</div>
+            <div class="contact-info-value">Monday – Friday<br>08:00 – 18:00</div>
+          </div>
+        </div>
+        <div>
+          <div class="contact-form">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="form-input" type="text" placeholder="Your full name" id="contactName"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input class="form-input" type="email" placeholder="your@email.com" id="contactEmail"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Organisation</label>
+              <input class="form-input" type="text" placeholder="Company name" id="contactOrg"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-textarea" placeholder="Tell us about your enquiry…" id="contactMsg"></textarea>
+            </div>
+            <button class="btn-primary" onclick="handleContact()" style="align-self:flex-start">Send Enquiry</button>
+            <p id="contactSuccess" style="display:none;color:var(--gold);font-size:13px;letter-spacing:1px;">Thank you. We will be in touch within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider-full"></div>
+  </div>
+
+  
+  <!-- ----------------------------------
+       PAGE 10 — LEGAL
+  ---------------------------------- -->
+  <div id="page-legal" class="page page-bg">
+    <div class="page-hero">
+      <p class="section-eyebrow">Legal &amp; Compliance</p>
+      <h1 class="section-title">Legal <em>Information</em></h1>
+    </div>
+    <div class="section">
+      <div class="legal-tabs">
+        <div class="legal-tab active" onclick="switchLegal(this, 'privacy')">Privacy Policy</div>
+        <div class="legal-tab" onclick="switchLegal(this, 'terms')">Terms of Use</div>
+        <div class="legal-tab" onclick="switchLegal(this, 'cookies')">Cookie Policy</div>
+        <div class="legal-tab" onclick="switchLegal(this, 'disclaimer')">Disclaimer</div>
+      </div>
+
+      <div class="legal-content active" id="legal-privacy">
+        <h3>Privacy Policy</h3>
+        <p>Last updated: 18 april 2026. ASHIRWAD Traders Limited ("ASHIRWAD", "we", "us") is committed to protecting and respecting your privacy. This policy explains how we collect, use, store, and protect your personal data in accordance with the INDIAN General Data Protection Regulation (INDIA GDPR) and the Data Protection Act 2018.</p>
+        <h3>Information We Collect</h3>
+        <p>We may collect personal information including your name, email address, telephone number, organisation, and any information you voluntarily provide through our website enquiry forms or during the course of an engagement. We also collect standard technical data such as IP addresses, browser type, and pages visited through cookies and analytics tools.</p>
+        <h3>How We Use Your Data</h3>
+        <p>Personal data is used solely to respond to enquiries, fulfil contractual obligations, improve our services, and comply with legal requirements. We do not sell or share your personal data with third parties for marketing purposes. Where data is shared with service providers, this is done under strict data processing agreements.</p>
+        <h3>Your Rights</h3>
+        <p>You have the right to access, correct, delete, or restrict the processing of your personal data at any time. To exercise these rights or to raise a concern, please contact our Data Protection Officer at privacy@aurum.com.</p>
+      </div>
+
+      <div class="legal-content" id="legal-terms">
+        <h3>Terms of Use</h3>
+        <p>By accessing and using this website, you agree to be bound by these Terms of Use. If you do not agree with any part of these terms, you must not use this website. AURUM reserves the right to amend these terms at any time without prior notice.</p>
+        <h3>Intellectual Property</h3>
+        <p>All content on this website — including text, graphics, logos, and methodologies — is the exclusive intellectual property of AURUM Group Limited and is protected by applicable copyright and trademark laws. No part of this website may be reproduced, distributed, or transmitted without our prior written consent.</p>
+        <h3>Limitation of Liability</h3>
+        <p>ASHIRWAD makes no warranties, express or implied, regarding the accuracy or completeness of information on this website. To the fullest extent permitted by law, AURUM shall not be liable for any indirect, incidental, or consequential damages arising from your use of this website.</p>
+      </div>
+
+      <div class="legal-content" id="legal-cookies">
+        <h3>Cookie Policy</h3>
+        <p>This website uses cookies to enhance your browsing experience, analyse website traffic, and support our marketing efforts. By continuing to use this site, you consent to our use of cookies in accordance with this policy.</p>
+        <h3>Types of Cookies We Use</h3>
+        <p><strong style="color:var(--white)">Essential Cookies</strong> — Necessary for the website to function correctly. These cannot be disabled.</p>
+        <p><strong style="color:var(--white)">Analytics Cookies</strong> — Help us understand how visitors interact with the site. Data is aggregated and anonymised.</p>
+        <p><strong style="color:var(--white)">Preference Cookies</strong> — Remember your settings and choices to improve your experience on return visits.</p>
+        <h3>Managing Cookies</h3>
+        <p>You may disable or delete cookies through your browser settings at any time. Note that disabling certain cookies may affect the functionality of this website.</p>
+      </div>
+
+      <div class="legal-content" id="legal-disclaimer">
+        <h3>General Disclaimer</h3>
+        <p>The information provided on this website is for general informational purposes only. It does not constitute professional advice of any kind — financial, legal, medical, or otherwise. AURUM expressly disclaims any liability arising from reliance on information presented on this website.</p>
+        <h3>No Client Relationship</h3>
+        <p>Accessing or using this website does not establish a client-adviser relationship between you and AURUM. A formal engagement relationship is only established upon execution of a written agreement signed by an authorised representative of AURUM Group Limited.</p>
+        <h3>External Links</h3>
+        <p>This website may contain links to third-party websites. AURUM does not endorse, control, or accept responsibility for the content or privacy practices of external sites. Accessing third-party links is done at your own risk.</p>
+      </div>
+    </div>
+    <div class="divider-full"></div>
+  </div>
+
+  <!-- -- FOOTER -- -->
+  <footer id="siteFooter" style="display:none;">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">ASHIRWAD </span>
+        <p class="footer-tagline">Excellence redefined since 1998. A global leader in strategic advisory, technology, and enterprise solutions.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('values')">Our Values</a></li>
+          <li><a onclick="showPage('quality')">Quality &amp; Process</a></li>
+          <li><a onclick="showPage('why')">Why Choose Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Offerings</h4>
+        <ul>
+          <li><a onclick="showPage('products')">Products</a></li>
+          <li><a onclick="showPage('industries')">Industries</a></li>
+          <li><a onclick="showPage('contact')">Partnerships</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a onclick="showPage('contact')">Contact Us</a></li>
+          <li><a onclick="showPage('legal')">Privacy Policy</a></li>
+          <li><a onclick="showPage('legal')">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ASHIRWAD traders Limited. All rights reserved.</span>
+	  <span>© 2026 made by rutvi joshi</span>
+    </div>
+  </footer>
+
+  <script>
+    // -- NAV SCROLL --
+    window.addEventListener('scroll', () => {
+      document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // -- PAGE NAVIGATION --
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + name);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      // Show footer on all pages except hero
+      document.getElementById('siteFooter').style.display = name === 'hero' ? 'none' : 'block';
+    }
+
+    // -- FAQ TOGGLE --
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // -- LEGAL TABS --
+    function switchLegal(tab, section) {
+      document.querySelectorAll('.legal-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.legal-content').forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('legal-' + section).classList.add('active');
+    }
+
+    // -- CONTACT FORM --
+    function handleContact() {
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const msg = document.getElementById('contactMsg').value.trim();
+      if (!name || !email || !msg) {
+        alert('Please fill in your name, email, and message.');
+        return;
+      }
+      document.getElementById('contactSuccess').style.display = 'block';
+      document.getElementById('contactName').value = '';
+      document.getElementById('contactEmail').value = '';
+      document.getElementById('contactOrg').value = '';
+      document.getElementById('contactMsg').value = '';
+      setTimeout(() => {
+        document.getElementById('contactSuccess').style.display = 'none';
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
